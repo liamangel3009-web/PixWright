@@ -1,0 +1,66 @@
+<Window x:Class="PixWright.Windows.ColorPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Background colour"
+        Width="460"
+        SizeToContent="Height"
+        Style="{StaticResource AppWindow}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Window.Resources>
+        <Style x:Key="SwatchButton" TargetType="Button">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="sw" CornerRadius="10" Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1.5" />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="sw" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="sw" Property="BorderThickness" Value="2.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Style="{StaticResource CardBorder}" Margin="18" Padding="22">
+        <StackPanel>
+            <TextBlock Text="JPG &amp; BMP background colour" Style="{StaticResource H2Text}" />
+            <TextBlock Margin="0,6,0,0" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                       Text="JPG and BMP do not support transparency. Transparent areas are filled with this colour." />
+
+            <WrapPanel x:Name="SwatchPanel" Margin="0,16,0,4" />
+
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="48" Height="48" CornerRadius="12" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" Background="{Binding ElementName=PreviewSwatch, Path=Background}" />
+                <Border x:Name="PreviewSwatch" Width="48" Height="48" CornerRadius="12" Background="#FFFFFF" Visibility="Collapsed" />
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Custom colour (hex)" Style="{StaticResource SectionLabel}" />
+                    <TextBox x:Name="HexBox" Margin="0,6,0,0" Style="{StaticResource ModernTextBox}" MaxLength="7"
+                             TextChanged="HexBox_TextChanged" AutomationProperties.AutomationId="ColorHexBox" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock x:Name="ErrorText" Margin="0,8,0,0" FontSize="12" Foreground="{DynamicResource DangerBrush}" Visibility="Collapsed"
+                       Text="Enter a colour as #RRGGBB (for example #FFFFFF or #1E3A8A)." />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button Content="Cancel" Style="{StaticResource SecondaryButton}" MinWidth="96" Margin="0,0,10,0" Click="Cancel_Click" IsCancel="True" AutomationProperties.AutomationId="ColorCancelButton" />
+                <Button x:Name="ApplyButton" Content="Apply colour" Style="{StaticResource PrimaryButton}" MinWidth="112" Click="Apply_Click" AutomationProperties.AutomationId="ColorApplyButton" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

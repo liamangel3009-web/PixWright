@@ -1,0 +1,17 @@
+[
+  {
+    "name": "No ad request before consent + noad hides banner",
+    "passed": true,
+    "detail": "0 requests before consent; 1 loopback request after Allow; noad hid banner (Host=127.0.0.1:55106)"
+  },
+  {
+    "name": "Loaded event shows WebView2 banner slot",
+    "passed": true,
+    "detail": "loaded event received from loopback page; slot visible; requests=2"
+  },
+  {
+    "name": "Network failure hides slot and never crashes",
+    "passed": true,
+    "detail": "Closed loopback port produced graceful hide + warning log; app alive and usable"
+  }
+]

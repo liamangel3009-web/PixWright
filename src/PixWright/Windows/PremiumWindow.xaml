@@ -1,0 +1,144 @@
+<Window x:Class="PixWright.Windows.PremiumWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PixWright Premium"
+        Width="620"
+        SizeToContent="Height"
+        MaxHeight="900"
+        Style="{StaticResource AppWindow}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Border Style="{StaticResource CardBorder}" Margin="18" Padding="0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="840">
+            <StackPanel>
+                <!-- Hero -->
+                <Border CornerRadius="15" Margin="14,14,14,0" Padding="24,22" Background="{DynamicResource AccentGradientBrush}">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="40" Height="40" CornerRadius="11" Background="#33FFFFFF">
+                                    <Image Source="/Assets/logo.png" Width="30" Height="30" />
+                                </Border>
+                                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="PIXWRIGHT PREMIUM" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12" />
+                                    <TextBlock Text="One-time purchase" Foreground="#D9FFFFFF" FontSize="11.5" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="10" Background="#2EFFFFFF" Padding="10,5">
+                                <TextBlock Text="NO SUBSCRIPTION" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="10.5" />
+                            </Border>
+                        </Grid>
+
+                        <TextBlock Text="Remove All Ads Forever" Foreground="#FFFFFF" FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="26" FontWeight="Bold" Margin="0,18,0,0" />
+                        <TextBlock Foreground="#E6FFFFFF" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap"
+                                   Text="Every image tool stays free. Premium simply removes the banner ad — permanently." />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0" VerticalAlignment="Bottom">
+                            <TextBlock x:Name="HeroPriceText" Text="€1.99" Foreground="#FFFFFF" FontFamily="{StaticResource DisplayFont}" FontSize="32" FontWeight="Bold" />
+                            <TextBlock Text="one-time payment · no recurring charges" Foreground="#E6FFFFFF" FontSize="12.5" Margin="12,0,0,6" VerticalAlignment="Bottom" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Margin="24,18,24,22">
+                    <!-- Status card -->
+                    <Border x:Name="StateCard" CornerRadius="12" Padding="14,12" Background="{DynamicResource CardAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="StateIconBadge" Width="36" Height="36" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}">
+                                <TextBlock x:Name="StateIconText" Style="{StaticResource IconGlyph}" Text="&#xE735;" Foreground="{DynamicResource AccentTextBrush}" FontSize="15" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="StatusTitleText" Text="Free version" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextBrush}" />
+                                <TextBlock x:Name="StatusDetailText" Text="A single small banner is shown at the bottom of the main window." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Operation message -->
+                    <Border x:Name="MessageCard" Visibility="Collapsed" CornerRadius="10" Padding="12,10" Margin="0,10,0,0"
+                            Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentSoftBorderBrush}" BorderThickness="1">
+                        <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource AccentTextBrush}" AutomationProperties.AutomationId="PremiumMessageText" />
+                    </Border>
+
+                    <!-- Benefits (hidden in development simulation mode to keep the window compact) -->
+                    <StackPanel x:Name="BenefitsSection">
+                        <UniformGrid Columns="2" Margin="0,16,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,8,10">
+                                <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE73E;" Foreground="{DynamicResource SuccessBrush}" FontSize="13" />
+                                <TextBlock Text="No banner ads — ever" Margin="8,0,0,0" FontSize="12.5" Foreground="{DynamicResource TextBrush}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,8,10">
+                                <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE73E;" Foreground="{DynamicResource SuccessBrush}" FontSize="13" />
+                                <TextBlock Text="All image tools included" Margin="8,0,0,0" FontSize="12.5" Foreground="{DynamicResource TextBrush}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,8,10">
+                                <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE73E;" Foreground="{DynamicResource SuccessBrush}" FontSize="13" />
+                                <TextBlock Text="No subscriptions or hidden fees" Margin="8,0,0,0" FontSize="12.5" Foreground="{DynamicResource TextBrush}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,8,10">
+                                <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE73E;" Foreground="{DynamicResource SuccessBrush}" FontSize="13" />
+                                <TextBlock Text="Restore purchases anytime" Margin="8,0,0,0" FontSize="12.5" Foreground="{DynamicResource TextBrush}" />
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"
+                                   Text="Checkout is handled securely by the Microsoft Store. PixWright never sees or stores your payment details. The final price may vary slightly by region and applicable taxes." />
+                    </StackPanel>
+
+                    <!-- Production buttons -->
+                    <StackPanel Margin="0,16,0,0">
+                        <Button x:Name="PurchaseButton" Content="Remove ads — €1.99" Style="{StaticResource PrimaryButton}" Height="44"
+                                Click="PurchaseButton_Click" AutomationProperties.AutomationId="PremiumPurchaseButton" />
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="RestoreButton" Content="Restore purchase" Style="{StaticResource SecondaryButton}" Margin="0,0,5,0"
+                                    Click="RestoreButton_Click" AutomationProperties.AutomationId="PremiumRestoreButton" />
+                            <Button x:Name="CloseButton" Grid.Column="1" Content="Not now" Style="{StaticResource GhostButton}" Margin="5,0,0,0"
+                                    Click="CloseButton_Click" AutomationProperties.AutomationId="PremiumCloseButton" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Development-only simulation panel (shown only in DEV_TEST_MODE when simulation is enabled) -->
+                    <Border x:Name="SimPanel" Visibility="Collapsed" Margin="0,16,0,0" CornerRadius="12" Padding="14"
+                            Background="{DynamicResource WarningSoftBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE7BA;" Foreground="{DynamicResource WarningBrush}" FontSize="14" />
+                                <TextBlock Text="DEVELOPMENT TEST MODE — SIMULATION ONLY" Foreground="{DynamicResource WarningBrush}" FontWeight="Bold" FontSize="11.5" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Margin="0,8,0,0" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="17"
+                                       Text="No money is charged and no Microsoft Store transaction takes place. These controls exist only in development builds compiled with DEV_TEST_MODE." />
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button Content="Simulate successful purchase" Style="{StaticResource PrimaryButton}" MinHeight="34" Padding="12,6" FontSize="12" Margin="0,0,8,8"
+                                        Click="SimSuccess_Click" AutomationProperties.AutomationId="DevSimSuccessButton" />
+                                <Button Content="Simulate cancellation" Style="{StaticResource SecondaryButton}" MinHeight="34" Padding="12,6" FontSize="12" Margin="0,0,8,8"
+                                        Click="SimCancel_Click" AutomationProperties.AutomationId="DevSimCancelButton" />
+                                <Button Content="Simulate network failure" Style="{StaticResource SecondaryButton}" MinHeight="34" Padding="12,6" FontSize="12" Margin="0,0,8,8"
+                                        Click="SimNetwork_Click" AutomationProperties.AutomationId="DevSimNetworkButton" />
+                                <Button Content="Simulate unverifiable 'success'" Style="{StaticResource SecondaryButton}" MinHeight="34" Padding="12,6" FontSize="12" Margin="0,0,8,8"
+                                        Click="SimUnverified_Click" AutomationProperties.AutomationId="DevSimUnverifiedButton" />
+                                <Button Content="Reset simulated entitlement" Style="{StaticResource SecondaryButton}" MinHeight="34" Padding="12,6" FontSize="12" Margin="0,0,8,8"
+                                        Click="SimReset_Click" AutomationProperties.AutomationId="DevSimResetButton" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                        <Button Style="{StaticResource LinkButton}" Content="PixWright privacy policy" Click="Privacy_Click" />
+                        <TextBlock Text="·" Margin="8,0" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <Button Style="{StaticResource LinkButton}" Content="AdsJumbo privacy policy" Click="AdsPrivacy_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</Window>

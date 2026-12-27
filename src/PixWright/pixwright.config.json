@@ -1,0 +1,21 @@
+{
+  "advertising": {
+    "enabled": true,
+    "provider": "AdsJumbo",
+    "appId": "91a29u9781mp",
+    "bannerSize": "728x90",
+    "activationApproved": false,
+    "adPageUrlTemplate": "https://adsjumbo.com/ad.php?size={size}&app={appId}",
+    "refreshSeconds": 60
+  },
+  "store": {
+    "enabled": true,
+    "productId": "YOUR_STORE_ADDON_PRODUCT_ID",
+    "productName": "PixWright Premium - Remove Ads Forever",
+    "displayPrice": "€1.99"
+  },
+  "supportEmail": "support@example.com",
+  "publisherName": "PixWright",
+  "updateUrl": "https://www.microsoft.com/store/apps",
+  "adsJumboPrivacyUrl": "https://adsjumbo.com/privacypolicy"
+}

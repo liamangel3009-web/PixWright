@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <!--
+    PIXWRIGHT MSIX MANIFEST TEMPLATE
+    {{IDENTITY_NAME}}          = Partner Center > App identity > Package/Identity/Name (e.g. 12345YourName.PixWright)
+    {{PUBLISHER}}              = Partner Center > App identity > Package/Identity/Publisher (e.g. CN=XXXXXXXX-....)
+    {{PUBLISHER_DISPLAY_NAME}} = Partner Center > App identity > Publisher display name
+    The developer-placeholder default used for local test packages is NOT valid for Store submission.
+  -->
+  <Identity Name="{{IDENTITY_NAME}}" Publisher="{{PUBLISHER}}" Version="{{VERSION}}" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>{{DISPLAY_NAME}}</DisplayName>
+    <PublisherDisplayName>{{PUBLISHER_DISPLAY_NAME}}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="PixWright.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="{{DISPLAY_NAME}}"
+        Description="Image Converter &amp; Compressor — convert, compress and resize JPG, PNG, WebP and BMP images locally."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\LargeTile.png" ShortName="{{DISPLAY_NAME}}" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#5B5BF6" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- Internet access is used only for the optional AdsJumbo banner (after consent) and Microsoft Store licence checks. -->
+    <Capability Name="internetClient" />
+    <!-- Required for packaged full-trust WPF desktop applications. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,60 @@
+<Window x:Class="PixWright.Windows.ConsentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PixWright — Advertising consent"
+        Width="620"
+        SizeToContent="Height"
+        Style="{StaticResource AppWindow}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Border Style="{StaticResource CardBorder}" Margin="18" Padding="26">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Border Width="52" Height="52" CornerRadius="15" Background="{DynamicResource AccentGradientBrush}">
+                    <TextBlock Text="AD" Foreground="{DynamicResource WhiteBrush}" FontWeight="Bold" FontSize="15"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Help keep PixWright free" Style="{StaticResource TitleText}" FontSize="20" />
+                    <TextBlock Text="One small banner. All image tools stay free for everyone." Style="{StaticResource CaptionText}" Margin="0,3,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Margin="0,18,0,0" Style="{StaticResource BodyText}" Foreground="{DynamicResource TextSecondaryBrush}" LineHeight="20"
+                       Text="PixWright is free to download and every image conversion, compression, resizing and batch feature is included. To keep it that way, the Free version shows a single small banner at the bottom of the main window." />
+
+            <Border Style="{StaticResource InnerCard}" Margin="0,16,0,0" Padding="16,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE7BA;" Foreground="{DynamicResource AccentTextBrush}" FontSize="13" />
+                        <TextBlock Text="What the banner does" Style="{StaticResource SectionLabel}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyText}" Foreground="{DynamicResource TextSecondaryBrush}" LineHeight="19"
+                               Text="• It never covers buttons, never opens pop-ups, never takes over the screen and is hidden while images are being processed.&#x0a;• It is loaded from AdsJumbo inside a Microsoft Edge WebView2. AdsJumbo and its ad partners may receive standard web request data such as your IP address, browser/device details, and cookie or local-storage identifiers, and may use it to select and measure ads.&#x0a;• PixWright never sends your images, file names, folder paths, or conversion settings to the ad provider." />
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,12,0,0" Padding="13,10" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentSoftBorderBrush}" BorderThickness="1">
+                <TextBlock x:Name="RegionNoticeText" Style="{StaticResource BodyText}" Foreground="{DynamicResource AccentTextBrush}" FontSize="12.5" LineHeight="18"
+                           Text="PixWright asks for your permission before loading any ad, wherever you are." />
+            </Border>
+
+            <TextBlock Margin="0,14,0,0" Style="{StaticResource CaptionText}" TextWrapping="Wrap" LineHeight="18"
+                       Text="No ad is requested unless you choose Allow ads. You can change your choice at any time in Settings → Advertising. Prefer no ads at all? PixWright Premium removes them forever for a one-time €1.99." />
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button x:Name="AdsJumboPrivacyLink" Style="{StaticResource LinkButton}" Content="AdsJumbo privacy policy" Click="AdsJumboPrivacyLink_Click" />
+                <TextBlock Text="·" Margin="8,0" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                <Button x:Name="PixWrightPrivacyLink" Style="{StaticResource LinkButton}" Content="PixWright privacy policy" Click="PixWrightPrivacyLink_Click" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button x:Name="DeclineButton" Content="No thanks" Style="{StaticResource SecondaryButton}" MinWidth="112" Margin="0,0,10,0"
+                        Click="DeclineButton_Click" AutomationProperties.AutomationId="ConsentDeclineButton" />
+                <Button x:Name="AllowButton" Content="Allow ads" Style="{StaticResource PrimaryButton}" MinWidth="128"
+                        Click="AllowButton_Click" AutomationProperties.AutomationId="ConsentAllowButton" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Startup + first-run consent flow",
+    "passed": true,
+    "detail": "Consent dialog shown on first run, choice persisted, labelled dev placeholder visible"
+  },
+  {
+    "name": "Add Images via file dialog",
+    "passed": true,
+    "detail": "Added through real Open dialog: 1 image · 204 KB"
+  },
+  {
+    "name": "Add Folder via folder dialog (non-recursive, invalid handling)",
+    "passed": true,
+    "detail": "Top-level only, invalid skipped/flagged: Added 3 images · 1 not a valid image."
+  },
+  {
+    "name": "Multi-select and remove images",
+    "passed": true,
+    "detail": "Selected all rows, removed all 4, originals intact"
+  },
+  {
+    "name": "Add clean test folder",
+    "passed": true,
+    "detail": "3 valid images loaded"
+  },
+  {
+    "name": "Change output format and quality presets",
+    "passed": true,
+    "detail": "WebP selected; presets drive slider; settings persisted"
+  },
+  {
+    "name": "Resize controls, aspect lock, upscaling guard and presets",
+    "passed": true,
+    "detail": "Aspect lock sync, no-upscale guard, upscale opt-in, HD preset persisted"
+  },
+  {
+    "name": "Output folder + real conversion with before/after preview",
+    "passed": true,
+    "detail": "3 real WebP outputs with real sizes; 3 images converted · Saved 276 KB (88.1%)"
+  },
+  {
+    "name": "Settings save, theme switch (dark) and defaults applied",
+    "passed": true,
+    "detail": "Saved Settings: dark theme, PNG default, quality 75; applied immediately"
+  },
+  {
+    "name": "Restart without data loss",
+    "passed": true,
+    "detail": "Restart restored dark theme, PNG, quality 75, HD resize, output folder and consent without prompts"
+  },
+  {
+    "name": "Restore light theme via Settings",
+    "passed": true,
+    "detail": "Restored Light theme, WebP, quality 60 for remaining tests"
+  },
+  {
+    "name": "Progress indication, banner hidden during processing, cancel batch",
+    "passed": true,
+    "detail": "Cancelled at 57.7% with 28 completed outputs kept; banner hidden during processing"
+  },
+  {
+    "name": "Development test mode: simulated purchase flows",
+    "passed": true,
+    "detail": "Cancel/network/unverifiable stayed locked; verified simulation removed ads instantly"
+  },
+  {
+    "name": "Simulated Premium persists across restart; reset restores Free",
+    "passed": true,
+    "detail": "Simulated entitlement survived restart; reset returned to Free and restored the banner slot"
+  },
+  {
+    "name": "Production provider (placeholder Store ID) never unlocks",
+    "passed": true,
+    "detail": "Production provider with placeholder Store ID refuses purchase and never unlocks"
+  },
+  {
+    "name": "Clean shutdown + error log check",
+    "passed": true,
+    "detail": "Closed without errors; log contains no [ERROR] entries"
+  }
+]

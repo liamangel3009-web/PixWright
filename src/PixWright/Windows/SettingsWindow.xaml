@@ -1,0 +1,293 @@
+<Window x:Class="PixWright.Windows.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PixWright Settings"
+        Width="960"
+        Height="748"
+        MinWidth="900"
+        MinHeight="620"
+        Style="{StaticResource AppWindow}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Border Style="{StaticResource CardBorder}" Margin="18" Padding="0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Margin="28,22,28,14">
+                <TextBlock Text="Settings" Style="{StaticResource TitleText}" FontSize="23" />
+                <TextBlock Text="Personalise PixWright. Everything is stored locally on this PC." Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <!-- Body -->
+            <Grid Grid.Row="1" Margin="28,0,28,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <RadioButton x:Name="NavGeneral" Style="{StaticResource NavRadio}" GroupName="SettingsNav" IsChecked="True" Checked="Nav_Checked" AutomationProperties.AutomationId="SettingsNavGeneral" AutomationProperties.Name="General">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE713;" FontSize="15" />
+                            <TextBlock Text="General" Margin="11,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavCompression" Style="{StaticResource NavRadio}" GroupName="SettingsNav" Checked="Nav_Checked" AutomationProperties.AutomationId="SettingsNavCompression" AutomationProperties.Name="Compression">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE91B;" FontSize="15" />
+                            <TextBlock Text="Compression" Margin="11,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavAdvertising" Style="{StaticResource NavRadio}" GroupName="SettingsNav" Checked="Nav_Checked" AutomationProperties.AutomationId="SettingsNavAdvertising" AutomationProperties.Name="Advertising">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE774;" FontSize="15" />
+                            <TextBlock Text="Advertising" Margin="11,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavAbout" Style="{StaticResource NavRadio}" GroupName="SettingsNav" Checked="Nav_Checked" AutomationProperties.AutomationId="SettingsNavAbout" AutomationProperties.Name="About">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE946;" FontSize="15" />
+                            <TextBlock Text="About" Margin="11,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+
+                    <Border Margin="0,22,12,0" Padding="12" CornerRadius="11" Background="{DynamicResource CardAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE72E;" Foreground="{DynamicResource SuccessBrush}" HorizontalAlignment="Left" />
+                            <TextBlock Text="Your photos stay private" FontWeight="SemiBold" FontSize="12" Margin="0,6,0,0" Foreground="{DynamicResource TextBrush}" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,3,0,0" LineHeight="16"
+                                       Text="Images are converted locally and are never uploaded." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Grid Grid.Column="1" Margin="26,0,0,0">
+                    <!-- GENERAL -->
+                    <ScrollViewer x:Name="GeneralPanel" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="General" Style="{StaticResource H2Text}" FontSize="18" />
+                            <TextBlock Text="Language, appearance, output location and default image format." Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+
+                            <TextBlock Text="LANGUAGE" Style="{StaticResource SectionLabel}" Margin="0,18,0,6" />
+                            <Border Style="{StaticResource InnerCard}">
+                                <StackPanel>
+                                    <TextBlock Text="English (United States)" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,3,0,0" Text="PixWright 1.0 is available in English. Additional languages are planned for future updates." />
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="THEME" Style="{StaticResource SectionLabel}" Margin="0,16,0,6" />
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ThemeLightRadio" Style="{StaticResource ChipRadio}" GroupName="Theme" Content="Light" IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter=Light}" AutomationProperties.AutomationId="SettingsThemeLight" />
+                                <RadioButton x:Name="ThemeDarkRadio" Style="{StaticResource ChipRadio}" GroupName="Theme" Content="Dark" IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter=Dark}" AutomationProperties.AutomationId="SettingsThemeDark" />
+                            </StackPanel>
+
+                            <TextBlock Text="OUTPUT FOLDER" Style="{StaticResource SectionLabel}" Margin="0,12,0,6" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding OutputFolder, UpdateSourceTrigger=LostFocus}" AutomationProperties.AutomationId="SettingsOutputFolderBox" />
+                                <Button Grid.Column="1" Content="Browse…" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="BrowseOutputFolder_Click" AutomationProperties.AutomationId="SettingsBrowseButton" />
+                                <Button Grid.Column="2" Content="Open" Style="{StaticResource GhostButton}" Margin="4,0,0,0" Click="OpenOutputFolder_Click" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,7,0,0" LineHeight="17"
+                                       Text="Converted images are saved here. Original files are never overwritten; if a name already exists, PixWright adds a safe suffix." />
+
+                            <TextBlock Text="DEFAULT IMAGE FORMAT" Style="{StaticResource SectionLabel}" Margin="0,16,0,6" />
+                            <WrapPanel>
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultFormat" Content="JPG" IsChecked="{Binding DefaultFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Jpg}" AutomationProperties.AutomationId="SettingsFormatJpg" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultFormat" Content="PNG" IsChecked="{Binding DefaultFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Png}" AutomationProperties.AutomationId="SettingsFormatPng" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultFormat" Content="WebP" IsChecked="{Binding DefaultFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Webp}" AutomationProperties.AutomationId="SettingsFormatWebp" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultFormat" Content="BMP" IsChecked="{Binding DefaultFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Bmp}" AutomationProperties.AutomationId="SettingsFormatBmp" />
+                            </WrapPanel>
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{Binding FormatDescription}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- COMPRESSION -->
+                    <ScrollViewer x:Name="CompressionPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="Compression" Style="{StaticResource H2Text}" FontSize="18" />
+                            <TextBlock Text="Set the quality and resizing defaults used when PixWright starts." Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+
+                            <Border Style="{StaticResource InnerCard}" Margin="0,18,0,0" Padding="16,14">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="Default quality" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+                                        <Border HorizontalAlignment="Right" CornerRadius="8" Background="{DynamicResource AccentSoftBrush}" Padding="10,4">
+                                            <TextBlock Text="{Binding QualityLabel}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="Bold" FontSize="13" />
+                                        </Border>
+                                    </Grid>
+                                    <Slider Style="{StaticResource ModernSlider}" Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,12,0,0"
+                                            Value="{Binding DefaultQuality, Mode=TwoWay}" AutomationProperties.AutomationId="SettingsQualitySlider" />
+                                    <Grid Margin="0,3,0,0">
+                                        <TextBlock Text="1 · smallest file" Style="{StaticResource MutedText}" />
+                                        <TextBlock Text="100 · best quality" Style="{StaticResource MutedText}" HorizontalAlignment="Right" />
+                                    </Grid>
+                                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,10,0,0" LineHeight="17"
+                                               Text="Quality controls JPG and WebP compression. PNG is lossless, so the quality slider does not reduce PNG detail. You can still adjust quality at any time on the main screen." />
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="DEFAULT RESIZE BEHAVIOR" Style="{StaticResource SectionLabel}" Margin="0,18,0,6" />
+                            <WrapPanel>
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultResize" Content="Original size" IsChecked="{Binding DefaultResize, Converter={StaticResource EnumEquals}, ConverterParameter=Original}" AutomationProperties.AutomationId="SettingsResizeOriginal" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultResize" Content="HD · 1280 × 720" IsChecked="{Binding DefaultResize, Converter={StaticResource EnumEquals}, ConverterParameter=Hd}" AutomationProperties.AutomationId="SettingsResizeHd" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultResize" Content="Full HD · 1920 × 1080" IsChecked="{Binding DefaultResize, Converter={StaticResource EnumEquals}, ConverterParameter=FullHd}" AutomationProperties.AutomationId="SettingsResizeFullHd" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultResize" Content="4K · 3840 × 2160" IsChecked="{Binding DefaultResize, Converter={StaticResource EnumEquals}, ConverterParameter=Uhd}" AutomationProperties.AutomationId="SettingsResizeUhd" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="DefaultResize" Content="Custom (keep main-screen settings)" IsChecked="{Binding DefaultResize, Converter={StaticResource EnumEquals}, ConverterParameter=Custom}" AutomationProperties.AutomationId="SettingsResizeCustom" />
+                            </WrapPanel>
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="17"
+                                       Text="HD, Full HD and 4K fit each image inside the matching box while preserving its shape. Images are never enlarged unless “Allow upscaling” is enabled. Choosing “Custom” keeps the resize mode currently selected on the main screen." />
+
+                            <StackPanel Margin="0,18,0,0">
+                                <CheckBox Style="{StaticResource SquareCheck}" IsChecked="{Binding PreserveAspectRatio, Mode=TwoWay}" Content="Preserve aspect ratio by default" Margin="0,0,0,10" AutomationProperties.AutomationId="SettingsPreserveAspect" />
+                                <CheckBox Style="{StaticResource SquareCheck}" IsChecked="{Binding AllowUpscaling, Mode=TwoWay}" Content="Allow upscaling images when a larger size is requested" AutomationProperties.AutomationId="SettingsAllowUpscale" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,10,0,0" LineHeight="17"
+                                       Text="By default, PixWright never enlarges an image beyond its original pixel dimensions — asking for a bigger size simply keeps the original size." />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ADVERTISING -->
+                    <ScrollViewer x:Name="AdvertisingPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="Advertising &amp; Premium" Style="{StaticResource H2Text}" FontSize="18" />
+                            <TextBlock Text="Control advertising consent and review your Premium status." Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+
+                            <Border Style="{StaticResource InnerCard}" Margin="0,18,0,0" Padding="16,14">
+                                <StackPanel>
+                                    <TextBlock x:Name="AdStatusTitleText" Text="Advertising status" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" FontSize="14" />
+                                    <TextBlock x:Name="AdStatusDetailText" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="17" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource InnerCard}" Margin="0,12,0,0" Padding="16,14">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="Advertising consent" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" FontSize="13.5" VerticalAlignment="Center" />
+                                        <Border x:Name="ConsentBadge" HorizontalAlignment="Right" CornerRadius="8" Background="{DynamicResource AccentSoftBrush}" Padding="10,4">
+                                            <TextBlock x:Name="ConsentStatusText" Text="Not set" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" FontSize="12" />
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock x:Name="ConsentMetaText" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,9,0,0" LineHeight="17"
+                                               Text="If you allow ads, PixWright loads a single banner from AdsJumbo in an embedded WebView2. AdsJumbo and its ad partners may receive standard web data such as IP address, browser/device details and cookie or local-storage identifiers. PixWright never sends your images, file names, folder paths or conversion settings." />
+                                    <WrapPanel Margin="0,12,0,0">
+                                        <Button x:Name="AllowAdsButton" Content="Allow ads" Style="{StaticResource SoftButton}" Margin="0,0,8,6" Click="AllowAds_Click" AutomationProperties.AutomationId="SettingsAllowAdsButton" />
+                                        <Button x:Name="DeclineAdsButton" Content="Turn off ads" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" Click="DeclineAds_Click" AutomationProperties.AutomationId="SettingsDeclineAdsButton" />
+                                        <Button Style="{StaticResource LinkButton}" Content="AdsJumbo privacy policy" Margin="4,8,0,6" Click="AdsPrivacy_Click" />
+                                    </WrapPanel>
+                                    <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="16"
+                                               Text="Turning ads off stops PixWright from loading any ad and clears the banner slot. You can change this choice at any time. Withdrawing consent does not affect data already processed by the ad provider; see its privacy policy." />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource InnerCard}" Margin="0,12,0,0" Padding="16,14">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="PixWright Premium" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" FontSize="13.5" VerticalAlignment="Center" />
+                                        <Border x:Name="PremiumBadge" HorizontalAlignment="Right" CornerRadius="8" Background="{DynamicResource AccentSoftBrush}" Padding="10,4">
+                                            <TextBlock x:Name="PremiumStatusTitleText" Text="Free version" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" FontSize="12" />
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock x:Name="PremiumStatusDetailText" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="17" />
+                                    <TextBlock x:Name="PremiumResultText" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Foreground="{DynamicResource AccentTextBrush}" Margin="0,6,0,0" Visibility="Collapsed" />
+                                    <WrapPanel Margin="0,12,0,0">
+                                        <Button x:Name="ManagePremiumButton" Content="Manage Premium…" Style="{StaticResource SoftButton}" Margin="0,0,8,6" Click="ManagePremium_Click" AutomationProperties.AutomationId="SettingsManagePremiumButton" />
+                                        <Button x:Name="RestorePurchaseButton" Content="Restore purchase" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" Click="RestorePurchase_Click" AutomationProperties.AutomationId="SettingsRestoreButton" />
+                                        <Button Style="{StaticResource LinkButton}" Content="PixWright privacy policy" Margin="4,8,0,6" Click="PrivacyPolicy_Click" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="DevPanel" Visibility="Collapsed" Margin="0,12,0,0" Padding="14" CornerRadius="12" Background="{DynamicResource WarningSoftBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE7BA;" Foreground="{DynamicResource WarningBrush}" />
+                                        <TextBlock Text="DEVELOPMENT TEST MODE (SIMULATION)" Foreground="{DynamicResource WarningBrush}" FontWeight="Bold" FontSize="11.5" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="DevSimToggle" Style="{StaticResource SwitchCheck}" Content="Enable simulated purchases" Margin="0,10,0,0" Checked="DevSimToggle_Changed" Unchecked="DevSimToggle_Changed" AutomationProperties.AutomationId="SettingsDevSimToggle" />
+                                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="17"
+                                               Text="Simulation only. Purchases are mocked locally and never contact the Microsoft Store or charge money. Useful for testing how Premium removes the banner. This option is not compiled into Release builds." />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ABOUT -->
+                    <ScrollViewer x:Name="AboutPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/Assets/logo.png" Width="62" Height="62" />
+                                <StackPanel Margin="14,4,0,0">
+                                    <TextBlock Text="PixWright" Style="{StaticResource TitleText}" FontSize="24" />
+                                    <TextBlock Text="Image Converter &amp; Compressor" Style="{StaticResource CaptionText}" FontSize="12.5" />
+                                    <TextBlock x:Name="VersionBadgeText" Text="Version 1.0.0" Style="{StaticResource MutedText}" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,14,0,0" LineHeight="19"
+                                       Text="PixWright converts, compresses and resizes JPG, PNG, WebP and BMP images entirely on your PC. No account is required, images are never uploaded, and original files are never modified." />
+
+                            <Border Style="{StaticResource InnerCard}" Margin="0,16,0,0" Padding="16,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Version" Style="{StaticResource CaptionText}" Margin="0,5" />
+                                    <TextBlock x:Name="AboutVersionText" Grid.Column="1" Text="1.0.0" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="0,5" />
+                                    <TextBlock Grid.Row="1" Text="Publisher" Style="{StaticResource CaptionText}" Margin="0,5" />
+                                    <TextBlock x:Name="AboutPublisherText" Grid.Row="1" Grid.Column="1" Text="PixWright" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="0,5" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Row="2" Text="Support" Style="{StaticResource CaptionText}" Margin="0,5" />
+                                    <Button x:Name="SupportEmailButton" Grid.Row="2" Grid.Column="1" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,5" Click="SupportEmail_Click" />
+                                    <TextBlock Grid.Row="3" Text="License" Style="{StaticResource CaptionText}" Margin="0,5" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="Commercial application. Third-party components are listed in Third-Party Notices." Foreground="{DynamicResource TextBrush}" FontSize="12.5" Margin="0,5" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Row="4" Text="Processing" Style="{StaticResource CaptionText}" Margin="0,5" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="100% local on this PC · no image uploads" Foreground="{DynamicResource TextBrush}" FontSize="12.5" Margin="0,5" TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+
+                            <WrapPanel Margin="0,16,0,0">
+                                <Button Content="Privacy policy" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" Click="PrivacyPolicy_Click" AutomationProperties.AutomationId="SettingsPrivacyButton" />
+                                <Button Content="Third-party licenses" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" Click="ThirdPartyLicenses_Click" AutomationProperties.AutomationId="SettingsLicensesButton" />
+                                <Button Content="Check for updates" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" Click="CheckForUpdates_Click" AutomationProperties.AutomationId="SettingsCheckUpdatesButton" />
+                            </WrapPanel>
+
+                            <TextBlock x:Name="CopyrightText" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,10,0,0"
+                                       Text="© 2026 PixWright. All rights reserved. PixWright is free to download; Premium removes ads with a one-time purchase." />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Margin="28,14,28,20" Padding="14,10" CornerRadius="12" Background="{DynamicResource CardAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <Grid>
+                    <TextBlock Text="Changes are stored locally on this PC." Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Cancel" Style="{StaticResource SecondaryButton}" MinWidth="94" Margin="0,0,10,0" Click="Cancel_Click" AutomationProperties.AutomationId="SettingsCancelButton" />
+                        <Button Content="Save settings" Style="{StaticResource PrimaryButton}" MinWidth="126" Click="Save_Click" AutomationProperties.AutomationId="SettingsSaveButton" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

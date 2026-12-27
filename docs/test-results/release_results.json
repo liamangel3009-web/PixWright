@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Release Direct Edition startup (self-contained)",
+    "passed": true,
+    "detail": "Self-contained Direct Edition launched without .NET; no consent prompt, ad slot or Premium button"
+  },
+  {
+    "name": "Release build image conversion",
+    "passed": true,
+    "detail": "Converted in self-contained Release build: alpine_sunrise.jpg 65406 bytes"
+  },
+  {
+    "name": "Release Direct Edition Settings",
+    "passed": true,
+    "detail": "Direct Edition Settings shows General/Compression/About only; no Advertising nav, no simulation controls"
+  },
+  {
+    "name": "Release Direct Edition makes no ad or Store calls",
+    "passed": true,
+    "detail": "Direct config confirmed (ads + Store disabled); no ad request logged; no WebView2 profile created"
+  },
+  {
+    "name": "Release shutdown + log check",
+    "passed": true,
+    "detail": "Clean exit; no [ERROR] log entries"
+  }
+]

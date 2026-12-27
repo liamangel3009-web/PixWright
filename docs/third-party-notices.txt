@@ -1,0 +1,90 @@
+PIXWRIGHT — THIRD-PARTY SOFTWARE NOTICES
+=======================================
+PixWright 1.0 · Copyright © 2026 PixWright
+
+PixWright is built with free, commercially redistributable open-source and
+Microsoft components. This file lists the components included in the PixWright
+application distribution. Full license texts are provided in the "Licenses"
+folder next to this file.
+
+1. .NET 8 runtime & Windows Presentation Foundation (WPF)
+   Copyright (c) .NET Foundation and Contributors. Copyright (c) Microsoft Corporation.
+   License: MIT (see Licenses\dotnet-runtime-THIRD-PARTY-NOTICES.txt and
+   Licenses\dotnet-wpf-THIRD-PARTY-NOTICES.txt for additional third-party notices)
+   https://github.com/dotnet/runtime  ·  https://github.com/dotnet/wpf
+
+2. SkiaSharp and SkiaSharp.NativeAssets.Win32 3.119.1
+   Copyright (c) 2015-2016 Xamarin, Inc. Copyright (c) 2017-2018 Microsoft Corporation.
+   License: MIT (see Licenses\SkiaSharp-LICENSE.txt)
+   https://github.com/mono/SkiaSharp
+   SkiaSharp's native library incorporates third-party components (including Skia,
+   libpng, libjpeg-turbo, libwebp, zlib, HarfBuzz, ANGLE and others) under
+   permissive licenses. Their complete notices are reproduced in
+   Licenses\SkiaSharp-THIRD-PARTY-NOTICES.txt.
+
+3. Microsoft Edge WebView2 SDK 1.0.4443.33 (WebView2Loader / managed assemblies)
+   Copyright (C) Microsoft Corporation. All rights reserved.
+   License: BSD 3-Clause (see Licenses\WebView2-LICENSE.txt)
+   https://learn.microsoft.com/microsoft-edge/webview2/
+   Note: The Microsoft Edge WebView2 Evergreen Runtime itself is a Microsoft
+   component installed and updated by Microsoft and is not bundled by PixWright.
+
+4. Advertising content
+   Live advertisements (when enabled by the publisher and consented to by the user)
+   are loaded from AdsJumbo inside the WebView2 control. AdsJumbo is a third-party
+   service operated by RED KEY MANAGEMENT LIMITED, United Kingdom.
+   https://adsjumbo.com  ·  https://adsjumbo.com/privacypolicy
+
+5. Microsoft Store purchase APIs
+   Premium entitlement and purchase flows use the Windows.Services.Store APIs
+   provided by Windows. Payment processing is performed by Microsoft.
+
+---------------------------------- MIT LICENSE ----------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------- BSD 3-CLAUSE LICENSE ----------------------------
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+  * Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the name of the copyright holder nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------- DEVELOPMENT / TEST TOOLING --------------------------
+The following are used to build and test PixWright and are NOT part of the
+shipped application payload:
+  * xUnit.net 2.9.2 / xunit.runner.visualstudio 2.8.2 — Apache License 2.0
+  * Microsoft.NET.Test.Sdk 17.11.1 — MIT License
+  * Python, Pillow (MIT-CMU), uiautomation (Apache-2.0) — QA scripts only
+  * Microsoft.Windows.SDK.BuildTools 10.0.26100.1742 — Microsoft license; used to
+    create/sign the MSIX package and not redistributed inside the app package.

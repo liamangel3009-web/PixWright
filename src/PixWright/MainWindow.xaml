@@ -1,0 +1,659 @@
+<Window x:Class="PixWright.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:PixWright.ViewModels"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="PixWright — Image Converter &amp; Compressor"
+        Width="1280"
+        Height="830"
+        MinWidth="1120"
+        MinHeight="700"
+        Style="{StaticResource AppWindow}"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        Activated="Window_Activated"
+        DragEnter="Window_DragEnter"
+        DragOver="Window_DragOver"
+        DragLeave="Window_DragLeave"
+        Drop="Window_Drop"
+        PreviewDragOver="Window_DragOver">
+
+    <Window.Resources>
+        <Style x:Key="QueueHeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="StatusDotStyle" TargetType="Ellipse">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="{DynamicResource TextMutedBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                    <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Processing">
+                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Failed">
+                    <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                    <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                    <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Processing">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Failed">
+                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="QueueItemTemplate" DataType="{x:Type vm:QueueItemViewModel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="26" />
+                    <ColumnDefinition Width="48" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="72" />
+                    <ColumnDefinition Width="54" />
+                    <ColumnDefinition Width="106" />
+                    <ColumnDefinition Width="30" />
+                </Grid.ColumnDefinitions>
+
+                <CheckBox Grid.Column="0" Style="{StaticResource SquareCheck}" VerticalAlignment="Center" HorizontalAlignment="Left"
+                          IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Mode=TwoWay}"
+                          ToolTip="Select image" AutomationProperties.Name="Select image" />
+
+                <Border Grid.Column="1" Width="44" Height="44" CornerRadius="9" Background="{DynamicResource CardAltBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+                    <Grid>
+                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE91B;" Foreground="{DynamicResource TextMutedBrush}" FontSize="17" />
+                        <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Column="2" Margin="9,0,10,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextBrush}"
+                               TextTrimming="CharacterEllipsis" ToolTip="{Binding InputPath}" />
+                    <TextBlock Text="{Binding FolderPath}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" ToolTip="{Binding FolderPath}" />
+                </StackPanel>
+
+                <TextBlock Grid.Column="3" Text="{Binding InputFormatText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="4" Text="{Binding DimensionsText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+
+                <TextBlock Grid.Column="5" Text="{Binding SizeColumnText}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"
+                           ToolTip="Estimated before conversion; replaced by the real output file size after conversion." />
+
+                <Border Grid.Column="6" CornerRadius="7" Background="{DynamicResource AccentSoftBrush}" Padding="7,3" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding OutputFormatText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}" />
+                </Border>
+
+                <StackPanel Grid.Column="7" VerticalAlignment="Center" ToolTip="{Binding ErrorTooltip}">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Style="{StaticResource StatusDotStyle}" />
+                        <TextBlock Text="{Binding StatusText}" Style="{StaticResource StatusTextStyle}" />
+                    </StackPanel>
+                    <ProgressBar Height="4" Width="82" HorizontalAlignment="Left" Margin="0,5,0,0"
+                                 Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}">
+                        <ProgressBar.Style>
+                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ModernProgress}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Status}" Value="Processing">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
+                </StackPanel>
+
+                <Button Grid.Column="8" Style="{StaticResource IconButton}" Width="26" Height="26" MinHeight="26" Padding="0"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Click="RemoveItem_Click" ToolTip="Remove from queue"
+                        IsEnabled="{Binding DataContext.CanEditQueue, RelativeSource={RelativeSource AncestorType=Window}}"
+                        AutomationProperties.AutomationId="RemoveItemButton" AutomationProperties.Name="Remove from queue">
+                    <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE711;" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                </Button>
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Padding="22,12,22,10" Background="Transparent">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Assets/logo.png" Width="44" Height="44" VerticalAlignment="Center" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="PixWright" FontFamily="{StaticResource DisplayFont}" FontSize="23" FontWeight="Bold" Foreground="{DynamicResource TextBrush}" />
+                        <TextBlock Text="Image Converter &amp; Compressor" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,-1,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource CardBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="12,7">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE72E;" FontSize="12" Foreground="{DynamicResource SuccessBrush}" />
+                        <TextBlock Text="100% local processing — your images never leave this PC" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="DevBadge" Visibility="Collapsed" CornerRadius="9" Background="{DynamicResource WarningSoftBrush}"
+                            BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1" Padding="9,6" Margin="0,0,8,0" VerticalAlignment="Center"
+                            ToolTip="Development test mode is active. Purchases are simulated locally." AutomationProperties.AutomationId="DevModeBadge">
+                        <TextBlock Text="DEV TEST MODE" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" AutomationProperties.AutomationId="DevModeBadgeText" />
+                    </Border>
+                    <Button x:Name="PremiumButton" Style="{StaticResource PrimaryButton}" Padding="14,8" MinHeight="38" Click="PremiumButton_Click"
+                            AutomationProperties.AutomationId="HeaderPremiumButton" AutomationProperties.Name="PixWright Premium">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="PremiumButtonIcon" Style="{StaticResource IconGlyph}" Text="&#xE735;" FontSize="13" Foreground="{DynamicResource WhiteBrush}" />
+                            <TextBlock x:Name="PremiumButtonText" Text="Remove ads · €1.99" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="SettingsButton" Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Padding="12,8" MinHeight="38"
+                            Click="SettingsButton_Click" AutomationProperties.AutomationId="SettingsButton" AutomationProperties.Name="Settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE713;" FontSize="13" />
+                            <TextBlock Text="Settings" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1" Margin="20,0,20,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="336" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT: OUTPUT SETTINGS -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="17,15,14,16">
+                        <Grid Margin="0,0,4,10">
+                            <TextBlock Text="Output settings" Style="{StaticResource H2Text}" VerticalAlignment="Center" />
+                            <Button Content="Reset" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Click="ResetSettings_Click" ToolTip="Reset output settings to recommended defaults" AutomationProperties.AutomationId="ResetSettingsButton" />
+                        </Grid>
+
+                        <!-- Output format -->
+                        <TextBlock Text="OUTPUT FORMAT" Style="{StaticResource SectionLabel}" />
+                        <WrapPanel Margin="0,7,0,0">
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="OutputFormat" Content="JPG"
+                                         IsChecked="{Binding OutputFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Jpg}" AutomationProperties.AutomationId="FormatJpg" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="OutputFormat" Content="PNG"
+                                         IsChecked="{Binding OutputFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Png}" AutomationProperties.AutomationId="FormatPng" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="OutputFormat" Content="WebP"
+                                         IsChecked="{Binding OutputFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Webp}" AutomationProperties.AutomationId="FormatWebp" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="OutputFormat" Content="BMP"
+                                         IsChecked="{Binding OutputFormat, Converter={StaticResource EnumEquals}, ConverterParameter=Bmp}" AutomationProperties.AutomationId="FormatBmp" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding OutputFormatDescription}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,-1,0,0" />
+
+                        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,12,0,11" />
+
+                        <!-- Quality -->
+                        <Grid>
+                            <TextBlock Text="QUALITY" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
+                            <Border HorizontalAlignment="Right" CornerRadius="8" Background="{DynamicResource AccentSoftBrush}" Padding="9,3">
+                                <TextBlock Text="{Binding QualityLabel}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="Bold" FontSize="12.5" />
+                            </Border>
+                        </Grid>
+                        <Slider Style="{StaticResource ModernSlider}" Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,8,0,0"
+                                Value="{Binding Quality, Mode=TwoWay}" AutomationProperties.AutomationId="QualitySlider" />
+                        <WrapPanel Margin="0,7,0,0">
+                            <Button Content="Maximum Quality" Style="{StaticResource ChipButton}" Tag="100" Click="QualityPreset_Click" AutomationProperties.AutomationId="QualityPresetMax" />
+                            <Button Content="High Quality" Style="{StaticResource ChipButton}" Tag="90" Click="QualityPreset_Click" AutomationProperties.AutomationId="QualityPresetHigh" />
+                            <Button Content="Balanced" Style="{StaticResource ChipButton}" Tag="80" Click="QualityPreset_Click" AutomationProperties.AutomationId="QualityPresetBalanced" />
+                            <Button Content="Small File" Style="{StaticResource ChipButton}" Tag="60" Click="QualityPreset_Click" AutomationProperties.AutomationId="QualityPresetSmall" />
+                            <Button Content="Maximum Compression" Style="{StaticResource ChipButton}" Tag="30" Click="QualityPreset_Click" AutomationProperties.AutomationId="QualityPresetMaxCompression" />
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,0"
+                                   Text="Lower quality means smaller JPG and WebP files. PNG is lossless and keeps full detail." />
+
+                        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,9,0,11" />
+
+                        <!-- Resize -->
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="RESIZE" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
+                            <CheckBox Style="{StaticResource SwitchCheck}" HorizontalAlignment="Right" IsChecked="{Binding ResizeEnabled, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="ResizeToggle" ToolTip="Enable or disable resizing" />
+                        </Grid>
+
+                        <StackPanel IsEnabled="{Binding ResizeEnabled}">
+                            <WrapPanel Margin="0,3,0,0">
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizeMode" Content="Dimensions"
+                                             IsChecked="{Binding ResizeMode, Converter={StaticResource EnumEquals}, ConverterParameter=Dimensions}" AutomationProperties.AutomationId="ResizeModeDimensions" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizeMode" Content="Percentage"
+                                             IsChecked="{Binding ResizeMode, Converter={StaticResource EnumEquals}, ConverterParameter=Percentage}" AutomationProperties.AutomationId="ResizeModePercentage" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizeMode" Content="Preset"
+                                             IsChecked="{Binding ResizeMode, Converter={StaticResource EnumEquals}, ConverterParameter=Preset}" AutomationProperties.AutomationId="ResizeModePreset" />
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding IsDimensionsMode, Converter={StaticResource BoolToVis}}">
+                            <Grid Margin="0,2,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="WIDTH (PX)" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
+                                    <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding WidthText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="WidthBox" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="HEIGHT (PX)" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
+                                    <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding HeightText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="HeightBox" />
+                                </StackPanel>
+                            </Grid>
+                            <CheckBox Style="{StaticResource SquareCheck}" Content="Lock aspect ratio" Margin="0,9,0,0"
+                                      IsChecked="{Binding PreserveAspectRatio, Mode=TwoWay}" AutomationProperties.AutomationId="AspectLockCheck" />
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding IsPercentageMode, Converter={StaticResource BoolToVis}}">
+                            <Grid Margin="0,2,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="118" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="SCALE (%)" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
+                                    <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding PercentText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="PercentBox" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="10,0,0,0" VerticalAlignment="Center"
+                                           Text="For example, 50 makes every image half its original width and height." />
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding IsPresetMode, Converter={StaticResource BoolToVis}}" Margin="0,2,0,0">
+                            <WrapPanel>
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizePreset" Content="Email"
+                                             ToolTip="Fits within 1280 × 1280 px"
+                                             IsChecked="{Binding SelectedPreset, Converter={StaticResource EnumEquals}, ConverterParameter=Email}" AutomationProperties.AutomationId="ResizePresetEmail" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizePreset" Content="Website"
+                                             ToolTip="Fits within 1920 × 1920 px"
+                                             IsChecked="{Binding SelectedPreset, Converter={StaticResource EnumEquals}, ConverterParameter=Website}" AutomationProperties.AutomationId="ResizePresetWebsite" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizePreset" Content="Social Media"
+                                             ToolTip="Fits within 1080 × 1080 px"
+                                             IsChecked="{Binding SelectedPreset, Converter={StaticResource EnumEquals}, ConverterParameter=SocialMedia}" AutomationProperties.AutomationId="ResizePresetSocial" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizePreset" Content="HD"
+                                             ToolTip="Fits within 1280 × 720 px"
+                                             IsChecked="{Binding SelectedPreset, Converter={StaticResource EnumEquals}, ConverterParameter=Hd}" AutomationProperties.AutomationId="ResizePresetHd" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizePreset" Content="Full HD"
+                                             ToolTip="Fits within 1920 × 1080 px"
+                                             IsChecked="{Binding SelectedPreset, Converter={StaticResource EnumEquals}, ConverterParameter=FullHd}" AutomationProperties.AutomationId="ResizePresetFullHd" />
+                                <RadioButton Style="{StaticResource ChipRadio}" GroupName="ResizePreset" Content="4K"
+                                             ToolTip="Fits within 3840 × 2160 px"
+                                             IsChecked="{Binding SelectedPreset, Converter={StaticResource EnumEquals}, ConverterParameter=Uhd}" AutomationProperties.AutomationId="ResizePresetUhd" />
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <CheckBox Style="{StaticResource SquareCheck}" Content="Allow upscaling (larger than original)"
+                                  Margin="0,4,0,0" Visibility="{Binding ResizeEnabled, Converter={StaticResource BoolToVis}}"
+                                  IsChecked="{Binding AllowUpscaling, Mode=TwoWay}" AutomationProperties.AutomationId="AllowUpscaleCheck" />
+
+                        <Border Margin="0,8,0,0" CornerRadius="8" Background="{DynamicResource CardAltBrush}" Padding="9,6">
+                            <TextBlock Text="{Binding ResizeHint}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource AccentTextBrush}" TextWrapping="Wrap" FontWeight="SemiBold"
+                                       AutomationProperties.AutomationId="ResizeHintText" />
+                        </Border>
+
+                        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,12,0,11" />
+
+                        <!-- Output folder -->
+                        <TextBlock Text="OUTPUT FOLDER" Style="{StaticResource SectionLabel}" />
+                        <TextBox Style="{StaticResource ModernTextBox}" FontSize="11.5" Margin="0,7,0,0" Text="{Binding OutputFolder, UpdateSourceTrigger=LostFocus}"
+                                 ToolTip="{Binding OutputFolder}" AutomationProperties.AutomationId="OutputFolderBox" />
+                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                            <Button Content="Change folder…" Style="{StaticResource SecondaryButton}" Padding="10,6" MinHeight="32" FontSize="12"
+                                    Click="ChangeOutputFolder_Click" AutomationProperties.AutomationId="ChangeOutputFolderButton" />
+                            <Button Content="Open folder" Style="{StaticResource GhostButton}" Padding="8,6" MinHeight="32" FontSize="12" Margin="4,0,0,0"
+                                    Click="OpenOutputFolder_Click" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Text="Original files are never overwritten. Name clashes get a safe suffix such as “_pixwright”." />
+
+                        <!-- Transparency background -->
+                        <StackPanel Visibility="{Binding NeedsBackgroundColor, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                            <TextBlock Text="JPG &amp; BMP BACKGROUND" Style="{StaticResource SectionLabel}" />
+                            <Button Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Padding="9,6" MinHeight="36" Margin="0,7,0,0"
+                                    Click="BackgroundColor_Click" AutomationProperties.AutomationId="BackgroundColorButton"
+                                    ToolTip="Choose the colour used behind transparent pixels when converting to JPG or BMP">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="20" Height="20" CornerRadius="6" Background="{Binding BackgroundBrush}"
+                                            BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" />
+                                    <TextBlock Text="{Binding BackgroundLabel}" Margin="9,0,8,0" VerticalAlignment="Center" FontSize="12.5" FontFamily="{StaticResource MonoFont}" />
+                                    <TextBlock Text="Change…" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       Text="Used only when transparent pixels must be flattened for JPG or BMP. White is the default." />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- RIGHT: DROP ZONE + QUEUE -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Drop zone -->
+                <Border x:Name="DropZoneBorder" Grid.Row="0" Style="{StaticResource CardBorder}" Padding="15,11" Background="{DynamicResource DropZoneBrush}"
+                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1.5" CornerRadius="16" AllowDrop="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="50" Height="50" CornerRadius="14" Background="{DynamicResource AccentSoftBrush}">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE91B;" FontSize="23" Foreground="{DynamicResource AccentTextBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="13,0,10,0" VerticalAlignment="Center">
+                            <TextBlock Text="Drop your images here" FontFamily="{StaticResource DisplayFont}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                            <TextBlock Text="JPG, PNG, WebP, BMP · drop files or a folder · originals stay untouched" Style="{StaticResource CaptionText}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="AddImagesButton" Style="{StaticResource PrimaryButton}" Padding="13,8" MinHeight="38" Click="AddImages_Click" AutomationProperties.AutomationId="AddImagesButton" AutomationProperties.Name="Add Images">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE710;" FontSize="12" Foreground="{DynamicResource WhiteBrush}" />
+                                    <TextBlock Text="Add Images" Margin="7,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="AddFolderButton" Style="{StaticResource SecondaryButton}" Padding="12,8" MinHeight="38" Margin="8,0,0,0" Click="AddFolder_Click" AutomationProperties.AutomationId="AddFolderButton" AutomationProperties.Name="Add Folder">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE8B7;" FontSize="13" />
+                                    <TextBlock Text="Add Folder" Margin="7,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Queue card -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Queue toolbar -->
+                        <Grid Grid.Row="0" Margin="16,11,12,7">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Your queue" Style="{StaticResource H2Text}" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding QueueSummaryText}" Style="{StaticResource CaptionText}" Margin="10,0,0,0" VerticalAlignment="Center" AutomationProperties.AutomationId="QueueSummaryText" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="RemoveSelectedButton" Content="Remove selected" Style="{StaticResource GhostButton}" FontSize="12" Padding="9,6" MinHeight="30"
+                                        Click="RemoveSelected_Click" AutomationProperties.AutomationId="RemoveSelectedButton" AutomationProperties.Name="Remove selected" />
+                                <Button x:Name="ClearQueueButton" Content="Clear queue" Style="{StaticResource DangerGhostButton}" FontSize="12" Padding="9,6" MinHeight="30" Margin="2,0,0,0"
+                                        Click="ClearQueue_Click" AutomationProperties.AutomationId="ClearQueueButton" AutomationProperties.Name="Clear queue" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Column headers -->
+                        <Border Grid.Row="1" Background="{DynamicResource CardAltBrush}" CornerRadius="8" Margin="16,0,26,4" Padding="9,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26" />
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="50" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="54" />
+                                    <ColumnDefinition Width="106" />
+                                    <ColumnDefinition Width="30" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox x:Name="HeaderSelectAllCheck" Grid.Column="0" Style="{StaticResource SquareCheck}" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                          Checked="SelectAll_Checked" Unchecked="SelectAll_Unchecked" ToolTip="Select all images" AutomationProperties.AutomationId="SelectAllCheckBox" AutomationProperties.Name="Select all images" />
+                                <TextBlock Grid.Column="2" Text="FILE" Style="{StaticResource QueueHeaderText}" Margin="9,0,0,0" />
+                                <TextBlock Grid.Column="3" Text="TYPE" Style="{StaticResource QueueHeaderText}" />
+                                <TextBlock Grid.Column="4" Text="DIMENSIONS" Style="{StaticResource QueueHeaderText}" />
+                                <TextBlock Grid.Column="5" Text="SIZE" Style="{StaticResource QueueHeaderText}" />
+                                <TextBlock Grid.Column="6" Text="OUTPUT" Style="{StaticResource QueueHeaderText}" />
+                                <TextBlock Grid.Column="7" Text="STATUS" Style="{StaticResource QueueHeaderText}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- List + empty state -->
+                        <Grid Grid.Row="2">
+                            <ListBox x:Name="QueueList" Style="{StaticResource QueueListBox}" Margin="16,0,16,0" Padding="0"
+                                     ItemsSource="{Binding Items}" ItemTemplate="{StaticResource QueueItemTemplate}"
+                                     SelectionChanged="QueueList_SelectionChanged" AutomationProperties.AutomationId="QueueList" />
+
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,18"
+                                        Visibility="{Binding ItemCount, Converter={StaticResource CountToVisInverse}}">
+                                <Border Width="64" Height="64" CornerRadius="20" Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Center">
+                                    <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE91B;" FontSize="26" Foreground="{DynamicResource AccentTextBrush}" />
+                                </Border>
+                                <TextBlock Text="Your queue is empty" Style="{StaticResource H2Text}" HorizontalAlignment="Center" Margin="0,13,0,0" FontSize="16" />
+                                <TextBlock Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="440" Margin="0,5,0,0" LineHeight="18"
+                                           Text="Drop images anywhere in this window, or use Add Images / Add Folder. JPG, PNG, WebP and BMP are supported. Nothing is uploaded, and original files are never modified." />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Before / after preview -->
+                        <Border x:Name="PreviewPanel" Grid.Row="3" Visibility="Collapsed" Margin="16,5,16,3" Padding="12,9" CornerRadius="12"
+                                Background="{DynamicResource CardAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Width="132">
+                                    <TextBlock Text="BEFORE" Style="{StaticResource SectionLabel}" FontSize="10" />
+                                    <TextBlock Text="{Binding PreviewBeforeInfo}" Style="{StaticResource CaptionText}" FontSize="10.5" Margin="0,1,0,4" TextTrimming="CharacterEllipsis" ToolTip="{Binding PreviewBeforeInfo}" />
+                                    <Border Height="82" CornerRadius="8" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+                                        <Grid>
+                                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE91B;" Foreground="{DynamicResource TextMutedBrush}" FontSize="20" />
+                                            <Image Source="{Binding BeforeImage}" Stretch="Uniform" Margin="3" />
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+
+                                <TextBlock Grid.Column="1" Style="{StaticResource IconGlyph}" Text="&#xE72A;" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" Margin="9,34,9,0" VerticalAlignment="Top" />
+
+                                <StackPanel Grid.Column="2" Width="132">
+                                    <TextBlock Text="AFTER" Style="{StaticResource SectionLabel}" FontSize="10" Foreground="{DynamicResource AccentTextBrush}" />
+                                    <TextBlock Text="{Binding PreviewAfterInfo}" Style="{StaticResource CaptionText}" FontSize="10.5" Margin="0,1,0,4" TextTrimming="CharacterEllipsis" ToolTip="{Binding PreviewAfterInfo}" />
+                                    <Border Height="82" CornerRadius="8" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource AccentSoftBorderBrush}" BorderThickness="1" ClipToBounds="True">
+                                        <Grid>
+                                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE91B;" Foreground="{DynamicResource TextMutedBrush}" FontSize="20" />
+                                            <Image Source="{Binding AfterImage}" Stretch="Uniform" Margin="3" />
+                                            <TextBlock Text="Rendering preview…" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,5">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MutedText}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasAfterImage}" Value="False">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="3" Margin="16,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding PreviewSavedText}" FontWeight="Bold" FontSize="13.5" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PreviewSavedNegative}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding PreviewMetaText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                                        <Button Content="Open file" Style="{StaticResource SoftButton}" MinHeight="30" Padding="10,5" FontSize="12" Click="OpenResultFile_Click" AutomationProperties.AutomationId="OpenResultFileButton" />
+                                        <Button Content="Show in folder" Style="{StaticResource GhostButton}" MinHeight="30" Padding="8,5" FontSize="12" Margin="5,0,0,0" Click="RevealResultFile_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Footer -->
+                        <Grid Grid.Row="4" Margin="16,9,16,12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ProgressBar x:Name="OverallProgressBar" Style="{StaticResource ModernProgress}" Minimum="0" Maximum="100" Height="6"
+                                         Value="{Binding OverallProgress, Mode=OneWay}" AutomationProperties.AutomationId="OverallProgressBar" />
+                            <Grid Grid.Row="1" Margin="0,9,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="FooterStatusText" Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" FontSize="12.5"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding StatusMessage}" Margin="0,0,12,0"
+                                           AutomationProperties.AutomationId="FooterStatusText" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="CancelButton" Content="{Binding CancelButtonText}" Style="{StaticResource SecondaryButton}" MinWidth="92" Height="42"
+                                            Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVis}}"
+                                            IsEnabled="{Binding CanCancel}" Click="Cancel_Click" AutomationProperties.AutomationId="CancelButton"
+                                            AutomationProperties.Name="{Binding CancelButtonText}" />
+                                    <Button x:Name="ConvertButton" Style="{StaticResource PrimaryButton}" MinWidth="176" Height="42" Margin="10,0,0,0"
+                                            IsEnabled="{Binding CanConvert}" Click="Convert_Click" AutomationProperties.AutomationId="ConvertButton"
+                                            AutomationProperties.Name="{Binding ConvertButtonText}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE768;" FontSize="12" Foreground="{DynamicResource WhiteBrush}" />
+                                            <TextBlock Text="{Binding ConvertButtonText}" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="13.5" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- BANNER SLOT -->
+        <Border x:Name="BannerHost" Grid.Row="2" Background="{DynamicResource BannerBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0"
+                Visibility="Collapsed" AutomationProperties.AutomationId="BannerHost">
+            <Grid Height="96">
+                <wv2:WebView2 x:Name="AdWebView" Width="728" Height="90" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"
+                              ToolTip="Advertisement — clicks open in your default browser" />
+
+                <!-- Development-only placeholder (clearly not a real ad) -->
+                <Border x:Name="BannerPlaceholder" Visibility="Collapsed" Width="728" Height="72" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        CornerRadius="12" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <Grid Margin="15,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                            <TextBlock Text="AD" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
+                            <TextBlock Text="Development preview — ad banner slot (728 × 90)" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource TextBrush}" />
+                            <TextBlock x:Name="BannerPlaceholderSubtext" Style="{StaticResource CaptionText}" Text="Live AdsJumbo ads are not active yet. No ad requests are sent." Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                                       AutomationProperties.AutomationId="BannerPlaceholderText" />
+                        </StackPanel>
+                        <Border Grid.Column="2" CornerRadius="8" Background="{DynamicResource WarningSoftBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1" Padding="9,5" VerticalAlignment="Center">
+                            <TextBlock Text="DEVELOPMENT PLACEHOLDER" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Consent prompt (only if consent has not been chosen yet) -->
+                <Border x:Name="BannerConsent" Visibility="Collapsed" Width="728" Height="72" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        CornerRadius="12" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <Grid Margin="15,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Ads help keep PixWright free" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource TextBrush}" />
+                            <TextBlock Text="No ad is loaded until you allow it. You can change this anytime in Settings." Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Review consent" Style="{StaticResource SoftButton}" MinHeight="34" Padding="12,6" FontSize="12" VerticalAlignment="Center"
+                                Click="BannerConsent_Click" AutomationProperties.AutomationId="BannerConsentButton" />
+                    </Grid>
+                </Border>
+
+                <!-- Live ad loading placeholder -->
+                <Border x:Name="BannerLoading" Visibility="Collapsed" Width="728" Height="72" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        CornerRadius="12" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE896;" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                        <TextBlock Text="Loading advertisement…" Style="{StaticResource CaptionText}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
