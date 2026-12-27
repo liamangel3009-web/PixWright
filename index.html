@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixWright — Free Offline Image Converter &amp; Compressor for Windows (JPG, PNG, WebP, BMP)</title>
+  <meta name="description" content="PixWright is a small, honest Windows desktop app that converts, compresses and resizes JPG, PNG, WebP and BMP images offline. Free, no ads, no uploads, no account. Download for Windows 10/11 x64.">
+  <meta name="keywords" content="PixWright, image converter, image compressor, image resizer, JPG to WebP, PNG to JPG, WebP converter, batch image converter, Windows image converter, free image compressor, offline image converter, no ads, privacy">
+  <meta name="author" content="PixWright">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liamangel3009-web.github.io/PixWright/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PixWright">
+  <meta property="og:title" content="PixWright — Pictures, handled properly.">
+  <meta property="og:description" content="A small, honest Windows app that converts, compresses and resizes JPG, PNG, WebP and BMP images on your PC. Free, offline, no ads, no account.">
+  <meta property="og:url" content="https://liamangel3009-web.github.io/PixWright/">
+  <meta property="og:image" content="https://liamangel3009-web.github.io/PixWright/screenshots/main_converted_light.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PixWright — Pictures, handled properly.">
+  <meta name="twitter:description" content="Free offline Windows image converter, compressor and resizer. JPG, PNG, WebP, BMP. No ads, no uploads, no account.">
+  <meta name="twitter:image" content="https://liamangel3009-web.github.io/PixWright/screenshots/main_converted_light.png">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --paper-deep: #e9e1d1;
+      --card: #fffdf8;
+      --ink: #1f1b15;
+      --ink-soft: #3b342a;
+      --ink-muted: #6a6153;
+      --muted: #8a8070;
+      --line: #d8ccb8;
+      --line-soft: #e7dece;
+      --vermilion: #c0462b;
+      --vermilion-dark: #9c361f;
+      --spruce: #1e2b26;
+      --ochre: #b07b37;
+      --success: #2f7d55;
+      --display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.6;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 27, 21, .05) 0.7px, transparent 0.8px);
+      background-size: 5px 5px;
+    }
+    a { color: var(--vermilion-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+    .mono { font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; }
+
+    header.site { border-bottom: 1px solid var(--line); background: rgba(243, 238, 228, .92); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 20; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 4px 12px rgba(31, 27, 21, .22); }
+    .brand .word { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -.01em; }
+    .brand .ver { font-family: var(--mono); font-size: 10.5px; color: var(--ink-muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; margin-left: 2px; }
+    nav.links { display: flex; align-items: center; gap: 22px; }
+    nav.links a { font-family: var(--mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); }
+    nav.links a:hover { color: var(--vermilion-dark); text-decoration: none; }
+
+    .hero { display: grid; grid-template-columns: 1.02fr .98fr; gap: 44px; align-items: center; padding: 58px 0 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-muted); }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vermilion); display: inline-block; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(42px, 5.6vw, 70px); line-height: 1.02; letter-spacing: -.025em; margin: 18px 0 20px; color: var(--ink); }
+    h1 em { font-style: italic; font-weight: 400; color: var(--vermilion); }
+    .lead { color: var(--ink-soft); font-size: 18px; max-width: 33em; margin: 0 0 26px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 4px; font-weight: 650; font-size: 15px; border: 1.5px solid var(--ink); transition: transform .12s ease, background .12s ease; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--vermilion); }
+    .btn.primary:hover { background: var(--spruce); }
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.secondary:hover { border-color: var(--ink); }
+    .btn.light { background: var(--paper); color: var(--spruce); border-color: var(--paper); }
+    .btn.ghost { background: transparent; color: var(--paper); border-color: rgba(243, 238, 228, .4); }
+    .btn.ghost:hover { border-color: var(--paper); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-muted); }
+    .meta span::before { content: "·"; margin-right: 10px; color: var(--vermilion); }
+    .meta span:first-child::before { content: ""; margin: 0; }
+
+    .print { margin: 0; background: var(--card); padding: 12px; border: 1px solid var(--line); box-shadow: 10px 10px 0 var(--paper-deep), 0 22px 40px rgba(31, 27, 21, .14); transform: rotate(-.6deg); }
+    .print img { width: 100%; height: auto; display: block; border: 1px solid var(--line-soft); }
+    .print figcaption { font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; color: var(--ink-muted); padding: 10px 4px 2px; line-height: 1.5; }
+
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--vermilion-dark); margin: 0 0 10px; }
+    h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 12px; }
+    .sub { color: var(--ink-muted); font-size: 16.5px; max-width: 40em; margin: 0 0 32px; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: var(--card); box-shadow: 6px 6px 0 var(--paper-deep); }
+    .feature { padding: 22px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
+    .feature .num { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--vermilion); }
+    .feature h3 { font-family: var(--display); font-size: 20px; line-height: 1.2; margin: 10px 0 7px; letter-spacing: -.01em; }
+    .feature p { margin: 0; color: var(--ink-muted); font-size: 14px; }
+
+    .story { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
+    .story blockquote { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.28; color: var(--spruce); border-left: 3px solid var(--vermilion); padding-left: 22px; }
+    .story p { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 14px; }
+    .story p strong { color: var(--ink); }
+    .fact-list { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .fact-list li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+    .fact-list li b { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .08em; color: var(--vermilion-dark); min-width: 82px; padding-top: 2px; }
+
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .gallery .print:nth-child(2) { transform: rotate(.5deg); margin-top: 26px; }
+
+    .download { background: var(--spruce); color: var(--paper); border-radius: 6px; padding: 42px 44px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; position: relative; overflow: hidden; box-shadow: 8px 8px 0 var(--vermilion); }
+    .download::after { content: "W"; position: absolute; right: -24px; bottom: -110px; font-family: var(--display); font-weight: 700; font-size: 360px; line-height: 1; color: rgba(243, 238, 228, .05); pointer-events: none; }
+    .download .kicker { color: #e8a58c; }
+    .download h2 { color: var(--paper); }
+    .download p { color: #d8d2c4; margin: 0 0 22px; font-size: 16px; }
+    .download .cta { position: relative; z-index: 1; }
+    .req { position: relative; z-index: 1; border: 1px solid rgba(243, 238, 228, .25); border-radius: 4px; padding: 20px 22px; }
+    .req strong { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #e8a58c; font-weight: 600; }
+    .req ul { margin: 12px 0 0; padding-left: 18px; color: #e6e0d2; font-size: 14px; }
+    .req li { margin: 5px 0; }
+    .hash { margin-top: 16px; font-family: var(--mono); font-size: 10.5px; color: #a9a293; word-break: break-all; line-height: 1.5; }
+
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .note-col h3 { font-family: var(--display); font-size: 22px; margin: 0 0 12px; }
+    .note-col ul { list-style: none; margin: 0; padding: 0; }
+    .note-col li { padding: 9px 0 9px 24px; border-bottom: 1px solid var(--line); position: relative; color: var(--ink-soft); font-size: 14.5px; }
+    .note-col.yes li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+    .note-col.no li::before { content: "—"; position: absolute; left: 0; color: var(--vermilion); font-weight: 700; }
+
+    .faq { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 16px 2px; }
+    summary { cursor: pointer; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: var(--mono); font-weight: 400; color: var(--vermilion); }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 10px 0 2px; color: var(--ink-muted); font-size: 14.5px; max-width: 52em; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--ink-muted); font-size: 13px; }
+    footer .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    footer .brand img { width: 26px; height: 26px; border-radius: 7px; }
+    footer .brand .word { font-size: 17px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+    footer nav a { color: var(--ink-muted); }
+
+    @media (max-width: 940px) {
+      .hero, .story, .gallery, .notes, .download { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      nav.links { display: none; }
+      .gallery .print:nth-child(2) { margin-top: 0; }
+      .download { padding: 32px 26px; }
+    }
+    @media (max-width: 620px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+      .print { transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PixWright",
+    "alternateName": "PixWright Image Converter & Compressor",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.0.0",
+    "fileSize": "68.5MB",
+    "downloadUrl": "https://github.com/liamangel3009-web/PixWright/releases/latest",
+    "url": "https://liamangel3009-web.github.io/PixWright/",
+    "screenshot": "https://liamangel3009-web.github.io/PixWright/screenshots/main_converted_light.png",
+    "description": "PixWright is a small, honest Windows desktop app that converts, compresses and resizes JPG, PNG, WebP and BMP images entirely on your PC. Free, offline, no ads, no uploads, no account.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "featureList": [
+      "Convert JPG, PNG, WebP and BMP images in every direction",
+      "Compress JPG and WebP with quality 1-100 and presets; PNG stays lossless",
+      "Resize by pixels, percentage or presets (Email, Website, Social Media, HD, Full HD, 4K)",
+      "Batch processing with progress and safe cancel",
+      "Transparency handling and custom background colour",
+      "100% local processing, no ads, no account, no telemetry"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="./">
+        <img src="assets/logo.png" alt="PixWright mark" width="36" height="36">
+        <span class="word">PixWright</span>
+        <span class="ver">v1.0.0</span>
+      </a>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#what">What it does</a>
+        <a href="#story">The name</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/liamangel3009-web/PixWright" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">A Windows tool, built by hand</span>
+        <h1>Pictures, handled <em>properly.</em></h1>
+        <p class="lead">PixWright is a small, honest desktop app for Windows that converts, compresses and resizes JPG, PNG, WebP and BMP images — entirely on your own PC. No account. No upload. No ads. No AI.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/liamangel3009-web/PixWright/releases/latest" rel="noopener">↓ Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/liamangel3009-web/PixWright" rel="noopener">Read the source</a>
+        </div>
+        <div class="meta">
+          <span>Windows 10 / 11 · x64</span>
+          <span>68.5 MB portable ZIP</span>
+          <span>No installer, no .NET needed</span>
+          <span>Free forever</span>
+        </div>
+      </div>
+      <figure class="print">
+        <img src="screenshots/main_converted_light.png" width="1600" height="1008" alt="PixWright main window: five images converted to WebP at quality 60 and resized to HD, with real before/after sizes">
+        <figcaption>Fig. 1 — Five pictures, converted to WebP and resized to HD. Before/after sizes are read from the real output files.</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <section id="what">
+    <div class="wrap">
+      <p class="kicker">What it does</p>
+      <h2>Six things, done well.</h2>
+      <p class="sub">PixWright is not trying to be everything. It does the everyday image jobs a person actually needs — carefully, quickly, and without asking for anything in return. Captured from the real Release build below.</p>
+      <div class="feature-grid">
+        <div class="feature"><span class="num">01</span><h3>Convert</h3><p>JPG/JPEG, PNG, WebP and BMP in every direction. JPG to WebP, PNG to JPG, WebP to PNG, BMP to anything.</p></div>
+        <div class="feature"><span class="num">02</span><h3>Compress</h3><p>A real quality slider (1–100) with honest presets — Maximum Quality, High Quality, Balanced, Small File, Maximum Compression. PNG stays lossless.</p></div>
+        <div class="feature"><span class="num">03</span><h3>Resize</h3><p>Exact pixels with an aspect lock, a percentage, or presets for Email, Website, Social Media, HD, Full HD and 4K. It never enlarges a photo unless you say so.</p></div>
+        <div class="feature"><span class="num">04</span><h3>Batch</h3><p>Drop in dozens or hundreds of files, add a folder (top level only — it never snoops through subfolders), watch real progress and cancel safely.</p></div>
+        <div class="feature"><span class="num">05</span><h3>Keep originals safe</h3><p>Your original files are never modified, moved or overwritten. Outputs get careful, collision-free names and are written atomically.</p></div>
+        <div class="feature"><span class="num">06</span><h3>Stay private</h3><p>Every pixel is processed on your PC. The app makes no network calls, shows no ads and collects no telemetry. It works with the Wi-Fi off.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <div>
+        <p class="kicker">The name</p>
+        <h2>What is a “wright”?</h2>
+        <blockquote>“A wright is a maker — a wheelwright, a cartwright, a playwright. Someone who builds one thing and builds it properly.”</blockquote>
+      </div>
+      <div>
+        <p><strong>PixWright is a picture-wright:</strong> a small, single-purpose tool for pictures on a Windows disk. It was built by hand with C#, WPF and .NET 8, with an original mark (a cream “W” like a mountain ridge, inside crop marks, under a vermilion sun) and no stock artwork.</p>
+        <p>Most image tools today want your email address, your upload, a subscription, or your attention. PixWright asks for none of that. You open it, it handles your files, and it gets out of the way.</p>
+        <ul class="fact-list">
+          <li><b>Formats</b><span>JPG, JPEG, PNG, WebP, BMP — read and written in every direction.</span></li>
+          <li><b>Honest sizes</b><span>Estimated sizes are marked “≈”; real sizes, bytes saved and percentages come from the files on disk.</span></li>
+          <li><b>EXIF</b><span>Camera rotation is applied to the pixels; metadata is stripped from outputs.</span></li>
+          <li><b>Light &amp; Dark</b><span>Warm paper in daylight, soft ink at night — both designed, not inverted.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <p class="kicker">Screenshots</p>
+      <h2>How it looks on a real desktop.</h2>
+      <p class="sub">Captured from the published Windows build. No mock-ups, no composited UI.</p>
+      <div class="gallery">
+        <figure class="print">
+          <img src="screenshots/main_queue_light.png" width="1600" height="1008" alt="PixWright with five images queued, WebP output selected, quality 60 and HD resize preset" loading="lazy">
+          <figcaption>Fig. 2 — A queue ready to go: WebP, quality 60, HD preset (1920×1080 → 1280×720).</figcaption>
+        </figure>
+        <figure class="print">
+          <img src="screenshots/main_dark.png" width="1600" height="1008" alt="PixWright in dark theme showing completed conversions and a before/after preview" loading="lazy">
+          <figcaption>Fig. 3 — The same work in the dark theme. Five files, 482 KB saved (90.3%).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="download">
+        <div>
+          <p class="kicker">Download · Version 1.0.0</p>
+          <h2>Take it with you.</h2>
+          <p>A single portable ZIP, 68.5 MB. Extract it anywhere and run <strong>PixWright.exe</strong> — nothing to install, no runtime to download, no internet needed afterwards.</p>
+          <div class="cta">
+            <a class="btn light" href="https://github.com/liamangel3009-web/PixWright/releases/latest" rel="noopener">↓ Download from GitHub Releases</a>
+            <a class="btn ghost" href="https://github.com/liamangel3009-web/PixWright/releases/latest" rel="noopener">Release notes &amp; checksums</a>
+          </div>
+          <p class="hash">SHA-256 of PixWright-1.0.0-win-x64-portable.zip<br>see SHA256SUMS.txt in the release for the current checksum.</p>
+        </div>
+        <div class="req">
+          <strong>What you need</strong>
+          <ul>
+            <li>Windows 10 (1809+) or Windows 11, 64-bit</li>
+            <li>About 80 MB of disk space</li>
+            <li>No installer, no .NET runtime, no account</li>
+            <li>Your own pictures</li>
+          </ul>
+          <p class="hash">The executable is unsigned, so Windows SmartScreen may show a warning on first launch: click <em>More info → Run anyway</em>. Check the SHA-256 first if you like.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Straight talk</p>
+      <h2>What it is — and what it isn’t.</h2>
+      <p class="sub">A genuine tool tells you its limits. Here are ours.</p>
+      <div class="notes">
+        <div class="note-col yes">
+          <h3>What it is</h3>
+          <ul>
+            <li>A focused Windows image converter, compressor and resizer</li>
+            <li>Completely free — no ads, no “Pro” upsell, no account</li>
+            <li>Offline by design: zero network requests</li>
+            <li>Careful with your files: originals untouched, safe output names</li>
+            <li>Source code published openly on GitHub</li>
+          </ul>
+        </div>
+        <div class="note-col no">
+          <h3>What it isn’t</h3>
+          <ul>
+            <li>Not an online service — your pictures never leave your PC</li>
+            <li>Not a photo editor — no crop, filters or layers (EXIF rotation is honoured)</li>
+            <li>Not an AI tool — no generation, no “enhance”, no cloud model</li>
+            <li>Not code-signed yet — SmartScreen may warn on first run</li>
+            <li>Not localised beyond English in v1.0.0</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2>Frequently asked, plainly answered.</h2>
+      <div class="faq">
+        <details open><summary>Is PixWright really free?</summary><p>Yes. PixWright 1.0.0 is completely free: every image tool is included, with no ads, no tracking, no in-app purchases and no account. There is no paid tier.</p></details>
+        <details><summary>Does PixWright upload my images?</summary><p>No. All decoding, resizing, flattening and encoding happens on your PC with the SkiaSharp library. The app makes no network requests and contains no telemetry.</p></details>
+        <details><summary>Which image formats does it support?</summary><p>JPG/JPEG, PNG, WebP and BMP. You can convert in every direction — for example JPG to WebP, PNG to JPG, WebP to PNG, PNG to BMP or BMP to JPG.</p></details>
+        <details><summary>Can it convert or resize many images at once?</summary><p>Yes. Add files individually, drag and drop them, or add a folder (top level only). Set the format, quality and resize options once and convert the whole queue with per-file and overall progress. Cancel at any time — completed outputs are kept.</p></details>
+        <details><summary>How does compression work for JPG, WebP and PNG?</summary><p>The quality slider (1–100) controls JPG and WebP compression. Presets cover 100, 90, 80, 60 and 30. PNG output is lossless, so it keeps full detail regardless of the slider.</p></details>
+        <details><summary>Does resizing keep the aspect ratio? Can it enlarge?</summary><p>By default images are fitted inside the requested size without cropping or stretching, and they are never enlarged unless you switch on “Allow upscaling”. You can resize by pixels, by percentage, or with Email, Website, Social Media, HD, Full HD and 4K presets.</p></details>
+        <details><summary>What happens to transparent PNGs converted to JPG?</summary><p>Transparency is flattened onto a solid colour — white by default, or any hex colour you choose. PNG and WebP outputs keep their transparency.</p></details>
+        <details><summary>Will my original photos be overwritten?</summary><p>Never. PixWright writes new files with automatically generated unique names (for example <code>photo_pixwright.webp</code>) and refuses to overwrite existing files.</p></details>
+        <details><summary>Does it work on Windows 10 and Windows 11? Do I need .NET?</summary><p>Yes, on 64-bit Windows 10 (version 1809 or later) and Windows 11. The portable ZIP is self-contained, so no .NET runtime or installer is required.</p></details>
+        <details><summary>Is the source code available?</summary><p>Yes — the full C#/.NET 8 source, tests, build scripts and this website live in the <a href="https://github.com/liamangel3009-web/PixWright" rel="noopener">GitHub repository</a>. PixWright application code is © 2026 PixWright; third-party components keep their own licenses, listed in the bundled notices.</p></details>
+        <details><summary>Why is it called PixWright?</summary><p>“Wright” is an old word for a maker — a wheelwright, a playwright. PixWright is a picture-wright: a small, carefully built tool for pictures. The name was chosen after checking that no existing product used it.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap row">
+      <a class="brand" href="./">
+        <img src="assets/logo.png" alt="PixWright mark" width="26" height="26">
+        <span class="word">PixWright</span>
+      </a>
+      <span>© 2026 PixWright · Pictures, handled properly.</span>
+      <nav>
+        <a href="https://github.com/liamangel3009-web/PixWright" rel="noopener">GitHub</a>
+        <a href="https://github.com/liamangel3009-web/PixWright/releases/latest" rel="noopener">Releases</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

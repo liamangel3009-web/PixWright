@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liamangel3009-web.github.io/PixWright/sitemap.xml
